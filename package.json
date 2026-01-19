@@ -1,0 +1,32 @@
+{
+  "name": "asl-week2-contacts",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "start": "bash -lc 'unset npm_config_prefix; export NVM_DIR=\"$HOME/.nvm\"; [ -s \"$NVM_DIR/nvm.sh\" ] && . \"$NVM_DIR/nvm.sh\"; nvm use 18 >/dev/null; node index.js'",
+    "test": "bash -lc 'unset npm_config_prefix; export NVM_DIR=\"$HOME/.nvm\"; [ -s \"$NVM_DIR/nvm.sh\" ] && . \"$NVM_DIR/nvm.sh\"; nvm use 18 >/dev/null; jest'",
+    "dev": "bash -lc 'unset npm_config_prefix; export NVM_DIR=\"$HOME/.nvm\"; [ -s \"$NVM_DIR/nvm.sh\" ] && . \"$NVM_DIR/nvm.sh\"; nvm use 18 >/dev/null; npx nodemon index.js'",
+    "test:with-server": "bash -lc 'unset npm_config_prefix; export NVM_DIR=\"$HOME/.nvm\"; [ -s \"$NVM_DIR/nvm.sh\" ] && . \"$NVM_DIR/nvm.sh\"; nvm use 18 >/dev/null; node index.js >/dev/null 2>&1 & pid=$!; node -e \"const http=require(\\\"http\\\");const start=Date.now();(function ping(){http.get(\\\"http://localhost:8080/v1/contacts\\\",()=>process.exit(0)).on(\\\"error\\\",()=>{if(Date.now()-start>5000)process.exit(1);setTimeout(ping,200);});})();\"; status=$?; if [ $status -ne 0 ]; then echo \"Server did not start on port 8080\"; kill $pid 2>/dev/null; exit 1; fi; jest; jest_status=$?; kill $pid 2>/dev/null; exit $jest_status'"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=18 <19"
+  },
+  "dependencies": {
+    "@jworkman-fs/asl": "^1.2.43",
+    "@jworkman-fs/wdv-cli": "^1.4.5",
+    "axios": "^1.13.2",
+    "cors": "^2.8.5",
+    "express": "^5.2.1",
+    "node-libcurl": "^4.1.0"
+  },
+  "devDependencies": {
+    "jest": "^30.2.0",
+    "nodemon": "^3.1.11",
+    "supertest": "^7.2.2"
+  }
+}
